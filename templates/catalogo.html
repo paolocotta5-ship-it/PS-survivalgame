@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Catalogo Survival Open-World</h1>
+<p>Lista dei giochi attualmente registrati nel database:</p>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Titolo</th>
+                <th>Piattaforma</th>
+                <th>Anno</th>
+                <th>Sviluppatore</th>
+                <th>Voto</th>
+                <th>Descrizione</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for gioco in giochi %}
+            <tr>
+                <td><strong>{{ gioco['titolo'] }}</strong></td>
+                <td><span class="platform-badge">{{ gioco['piattaforma'] }}</span></td>
+                <td>{{ gioco['anno_uscita'] }}</td>
+                <td>{{ gioco['sviluppatore'] }}</td>
+                <td><span class="voto-badge">{{ gioco['voto'] }}/10</span></td>
+                <td>{{ gioco['descrizione'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

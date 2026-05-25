@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Segnala un Nuovo Gioco</h1>
+<p>Inserisci i dettagli di un survival open-world per aggiornare il database.</p>
+
+<form method="POST" class="form-container">
+    <div class="form-group">
+        <label for="titolo">Titolo del Gioco:</label>
+        <input type="text" id="titolo" name="titolo" placeholder="Es. Green Hell" required>
+    </div>
+
+    <div class="form-group">
+        <label for="piattaforma">Piattaforma Console:</label>
+        <select id="piattaforma" name="piattaforma" required>
+            <option value="PS4">PS4</option>
+            <option value="PS5">PS5</option>
+            <option value="PS4 / PS5">PS4 / PS5</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="anno_uscita">Anno di Rilascio:</label>
+        <input type="number" id="anno_uscita" name="anno_uscita" min="2000" max="2030" placeholder="Es. 2021" required>
+    </div>
+
+    <div class="form-group">
+        <label for="sviluppatore">Studio di Sviluppo:</label>
+        <input type="text" id="sviluppatore" name="sviluppatore" placeholder="Es. Creepy Jar" required>
+    </div>
+
+    <div class="form-group">
+        <label for="voto">Valutazione Personale (1-10):</label>
+        <input type="number" id="voto" name="voto" min="1" max="10" placeholder="Es. 8" required>
+    </div>
+
+    <div class="form-group">
+        <label for="descrizione">Breve Descrizione Ambientazione:</label>
+        <textarea id="descrizione" name="descrizione" rows="4" placeholder="Descrivi il setting e le meccaniche di sopravvivenza..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Salva nel Database</button>
+</form>
+{% endblock %}
